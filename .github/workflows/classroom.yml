@@ -31,10 +31,20 @@ jobs:
         command: test -f git_log.txt
         timeout: 10
         max-score: 0
+    - name: Test Number Analysis
+      id: test-number-analysis
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test Number Analysis
+        setup-command: pip install pytest
+        command: pytest test_assignment.py::test_analyze_numbers -v
+        timeout: 10
+        max-score: 0
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         TEST-TEMPERATURE-CONVERTER_RESULTS: "${{steps.test-temperature-converter.outputs.result}}"
         CHECK-GIT-LOG_RESULTS: "${{steps.check-git-log.outputs.result}}"
+        TEST-NUMBER-ANALYSIS_RESULTS: "${{steps.test-number-analysis.outputs.result}}"
       with:
-        runners: test-temperature-converter,check-git-log
+        runners: test-temperature-converter,check-git-log,test-number-analysis
