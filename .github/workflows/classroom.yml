@@ -1,0 +1,30 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Test Temperature Converter
+      id: test-temperature-converter
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test Temperature Converter
+        setup-command: pip install pytest
+        command: 'pytest test_assignment.py::test_celsius_to_fahrenheit '
+        timeout: 10
+        max-score: 0
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST-TEMPERATURE-CONVERTER_RESULTS: "${{steps.test-temperature-converter.outputs.result}}"
+      with:
+        runners: test-temperature-converter
