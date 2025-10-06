@@ -22,9 +22,19 @@ jobs:
         command: 'pytest test_assignment.py::test_celsius_to_fahrenheit '
         timeout: 10
         max-score: 0
+    - name: Check Git Log
+      id: check-git-log
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Check Git Log
+        setup-command: ''
+        command: test -f git_log.txt
+        timeout: 10
+        max-score: 0
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         TEST-TEMPERATURE-CONVERTER_RESULTS: "${{steps.test-temperature-converter.outputs.result}}"
+        CHECK-GIT-LOG_RESULTS: "${{steps.check-git-log.outputs.result}}"
       with:
-        runners: test-temperature-converter
+        runners: test-temperature-converter,check-git-log
